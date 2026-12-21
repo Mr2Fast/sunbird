@@ -188,6 +188,7 @@ const GRANTED: &[(&str, Option<Permission>)] = &[
    ("discord", Some(Permission::DiscordRead)),
    ("discord-write", Some(Permission::DiscordWrite)),
    ("http", Some(Permission::Http)),
+   ("links", Some(Permission::Links)),
    ("database", Some(Permission::Database)),
    ("files", Some(Permission::Files)),
    ("file-picker", Some(Permission::FilePicker)),

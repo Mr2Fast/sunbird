@@ -2887,6 +2887,9 @@ fn install_update(
 }
 
 fn open_url(url: &str) -> Result<(), phoenix_ui_desktop::Error> {
+   if phoenix_runtime::permissions::app_url(url) {
+      return phoenix_ui_desktop::open_app(url);
+   }
    // The system handler may belong to a different client. Phoenix forwards
    // page links on its command line to its running window.
    if url == "discord://-/channels/@me" || cfg!(windows) && is_page_link(url) {

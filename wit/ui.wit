@@ -768,6 +768,15 @@ interface global-shortcuts {
    record-shortcut: async func() -> result<option<shortcut>, ui-error>;
 }
 
+/// Links outside Discord. Needs the `links` grant.
+interface links {
+   use ui.{ui-error};
+
+   /// Opens a website in the browser, or an app's own link like `spotify://track/1` in that app.
+   /// `refused` for files, scripts, network shares, shells and Windows' `ms-` tools.
+   open-url: func(url: string) -> result<_, ui-error>;
+}
+
 interface gif-handler {
    use ui.{picked-gif};
 

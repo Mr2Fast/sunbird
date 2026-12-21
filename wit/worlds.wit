@@ -51,6 +51,10 @@ world with-http {
    import http;
 }
 
+world with-links {
+   import links;
+}
+
 world with-database {
    import database;
 }
@@ -86,6 +90,7 @@ world plugin {
    include with-rewrite;
    include with-discord-write;
    include with-http;
+   include with-links;
    include with-database;
    include with-files;
    include with-file-picker;

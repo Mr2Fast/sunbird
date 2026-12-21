@@ -3964,7 +3964,7 @@ pub fn desktop_ui_object<'js>(ctx: &Ctx<'js>, plugin: &str) -> rquickjs::Result<
             return Err(Exception::throw_message(
                &ctx,
                &format!(
-                  "{}: links off Discord need http on the plugin's // @permissions line",
+                  "{}: links off Discord need links on the plugin's // @permissions line",
                   url_host(&url).as_deref().unwrap_or("openUrl")
                ),
             ));

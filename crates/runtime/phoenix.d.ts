@@ -1275,17 +1275,18 @@ declare namespace Phoenix {
   /// - `discord` any `phoenix.discord` request or interceptor, made as the user.
   /// - `discord-read` and `discord-write` the GET half and the changing half of `discord`.
   /// - `http` `fetch` to any host, and images and links Discord draws from any host.
+  /// - `links` `ui.openUrl` with any website, or another app's link like `spotify://track/1`.
   /// - `files` `phoenix.files`, which writes new files where the user says.
   /// - `file-picker` `phoenix.pickFile`, which reads a document the user chooses on a phone.
   /// - `messages` `phoenix.messages`, which reads and rewrites message and composer text.
   /// - `gateway-send` `gateway.onSend`, which changes or drops the frames the client sends.
   /// - `global-shortcuts` `ui.addGlobalShortcut` and `ui.recordShortcut`, keys pressed in any app.
-  /// - `hooks` `bridge` and the raw view tree, plus everything above except `files`, `file-picker`
-  ///   and `global-shortcuts`.
+  /// - `hooks` `bridge` and the raw view tree, plus everything above except `files`, `file-picker`,
+  ///   `global-shortcuts` and `links`.
   /// - `native` `phoenix.native`, which loads the plugin's own native library. Not implied by
   ///   `hooks`: the user accepts it in a warning dialog first, and until then `native` is missing.
-  type Permission = "gateway" | "discord" | "discord-read" | "discord-write" | "http" | "files" | "messages"
-    | "file-picker" | "gateway-send" | "global-shortcuts" | "hooks" | "native";
+  type Permission = "gateway" | "discord" | "discord-read" | "discord-write" | "http" | "links" | "files"
+    | "messages" | "file-picker" | "gateway-send" | "global-shortcuts" | "hooks" | "native";
 
   type Platform = "android" | "ios" | "windows" | "linux" | "macos";
   type PluginPlatform = "mobile" | "desktop" | Platform
@@ -2323,8 +2324,10 @@ declare namespace Phoenix {
     /// Last measured window size in floating-panel points, or null if unavailable.
     /// On Linux the measurement updates on pointer movement. Desktop only.
     windowSize?(): { width: number; height: number } | null;
-    /// Opens an `https://`, `http://` or `discord://` link in the default browser, and throws for
-    /// anything else. Links off Discord need `http`. Desktop only for now.
+    /// Opens an `https://`, `http://` or `discord://` link in the default browser, or an app's own
+    /// link like `spotify://track/1` in that app. Links off Discord need `links`
+    /// (`http` also opens websites). Throws for files, scripts, network shares, shells and Windows'
+    /// `ms-` tools. Desktop only for now.
     openUrl?(url: string): void;
     /// Discord's own text for its intl key `key` (like `ROLE_PERMISSIONS_BAN_MEMBERS_DESCRIPTION`) in
     /// the language Discord shows, as it is stored, with any markdown and `{placeholders}`.

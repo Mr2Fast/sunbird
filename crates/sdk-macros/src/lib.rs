@@ -50,6 +50,7 @@ enum Grant {
    DiscordRead,
    DiscordWrite,
    Http,
+   Links,
    Database,
    Files,
    FilePicker,
@@ -67,6 +68,7 @@ impl Grant {
          "discord_read" => Ok(Self::DiscordRead),
          "discord_write" => Ok(Self::DiscordWrite),
          "http" => Ok(Self::Http),
+         "links" => Ok(Self::Links),
          "database" => Ok(Self::Database),
          "files" => Ok(Self::Files),
          "file_picker" => Ok(Self::FilePicker),
@@ -77,8 +79,8 @@ impl Grant {
          _ => {
             Err(syn::Error::new(
                ident.span(),
-               "not a grant: gateway, rewrite, discord_read, discord_write, http, database, files, \
-                file_picker, messages, native, gateway_send, global_shortcuts",
+               "not a grant: gateway, rewrite, discord_read, discord_write, http, links, \
+                database, files, file_picker, messages, native, gateway_send, global_shortcuts",
             ))
          },
       }
@@ -91,6 +93,7 @@ impl Grant {
          Self::DiscordRead => "with-discord-read",
          Self::DiscordWrite => "with-discord-write",
          Self::Http => "with-http",
+         Self::Links => "with-links",
          Self::Database => "with-database",
          Self::Files => "with-files",
          Self::FilePicker => "with-file-picker",
